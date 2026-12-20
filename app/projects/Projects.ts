@@ -13,8 +13,9 @@ export const projects: Project[] = [
     title: "High-Performance C++ Orderbook",
     category: "Systems",
     description:
-      "A production-grade order matching engine in modern C++20: price-time priority matching, multiple order types, and thread-safe concurrent operations.",
-    tags: ["C++20", "Multithreading", "Order Matching"],
+      "A thread-safe order matching engine in modern C++26 with price-time priority, five order types, and a live terminal market view. ~1.3M ops/s sustained, sub-microsecond median latency.",
+    tags: ["C++26", "Multithreading", "Order Matching", "Market Microstructure"],
+    cover: "/images/projects/high-performance-cpp-orderbook/cover-dashboard.png",
   },
   {
     slug: "montecarlo-simulation",
