@@ -4,6 +4,7 @@ import Eyebrow from "./components/site/Eyebrow";
 import MonoLabel from "./components/site/MonoLabel";
 import SectionHeading from "./components/site/SectionHeading";
 import PhotoFrame from "./components/site/PhotoFrame";
+import SocialLinks from "./components/site/SocialLinks";
 import OrderBookCard from "./components/site/OrderBookCard";
 import Ticker from "./components/site/Ticker";
 import { projects } from "./projects/Projects";
@@ -225,6 +226,7 @@ export default function Home() {
                 Listen to the music
               </Button>
             </div>
+            <SocialLinks />
           </div>
           <div className="lg:col-span-5">
             <PhotoFrame
@@ -385,7 +387,7 @@ export default function Home() {
           </p>
           <div className="flex flex-wrap gap-4 justify-center mt-2">
             <Button href="mailto:siddhant.sarkar999@gmail.com">Email me</Button>
-            <Button href="https://github.com/Siddhant-sarkar" variant="outline">
+            <Button href="https://github.com/Expressoouu" variant="outline">
               GitHub
             </Button>
             <Button

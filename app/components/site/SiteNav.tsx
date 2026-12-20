@@ -30,6 +30,7 @@ export default function SiteNav() {
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
+    <>
     <header className="glass-nav sticky top-0 z-40 h-16 shrink-0 border-b border-jazz-line page-x flex items-center justify-between">
       <Link
         href="/"
@@ -73,7 +74,9 @@ export default function SiteNav() {
         {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
       </button>
 
-      {/* Mobile menu panel: full-screen takeover below the header */}
+    </header>
+
+      {/* Mobile menu panel: full-screen takeover below the header. Rendered outside <header>: the header's backdrop-filter would make it the containing block and collapse this fixed panel to 0 height. */}
       {open ? (
         <nav
           id="mobile-nav-menu"
@@ -94,6 +97,6 @@ export default function SiteNav() {
           ))}
         </nav>
       ) : null}
-    </header>
+    </>
   );
 }
