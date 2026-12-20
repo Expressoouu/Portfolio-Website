@@ -234,7 +234,7 @@ export default function Home() {
               caption={heroPhotos.home.caption}
               priority
             >
-              <div className="hidden lg:block absolute -left-24 -bottom-6 w-[380px]">
+              <div className="hidden lg:block absolute -left-24 min-[1440px]:-left-32 -bottom-6 w-[320px]">
                 <OrderBookCard />
               </div>
             </PhotoFrame>

@@ -2,16 +2,21 @@
 title: ARIMA and XGBOOST Time Series Forecasting for Weather Data
 ---
 
-# Time Series Analysis and Forecasting with ARIMA
+# Time Series Forecasting with ARIMA and XGBoost
 
 ## Project Overview
 
-This project demonstrates **time series analysis and forecasting** using the **ARIMA (AutoRegressive Integrated Moving Average)** model on energy demand and solar generation data for Italy in 2016. The goal is to:
+This project demonstrates **time series analysis and forecasting** on energy demand and solar generation data for Italy in 2016, with two approaches side by side: a statistical model, **ARIMA (AutoRegressive Integrated Moving Average)**, and a machine-learning model, **XGBoost (eXtreme Gradient Boosting)**. The goal is to:
 
 - Analyze historical energy load and solar generation patterns
 - Build predictive models that can forecast future values
 - Evaluate model performance using statistical metrics
 - Compare different ARIMA configurations
+- Compare machine learning (XGBoost) vs statistical (ARIMA) approaches to time series forecasting
+- Build XGBoost models using engineered features from historical time series data
+- Evaluate model performance using multiple metrics (RMSE, MAE, R², MAPE)
+- Analyze feature importance to understand what drives energy predictions
+- Provide deep diagnostics and error analysis
 - [Github](https://github.com/Siddhant-sarkar/Timeseries_weather.git)
 
 The analysis focuses on two key time series:
@@ -45,75 +50,9 @@ The analysis focuses on two key time series:
 
 - **Load Pattern**: Shows cyclical behavior with daily peaks corresponding to periods of high electricity consumption
 - **Solar Generation Pattern**: Shows clear diurnal pattern (generation during day, zero at night)
+- **Weekly Patterns**: Weekday vs weekend differences in load
+- **Temporal Dependencies**: Strong correlation with past values (hourly patterns repeat)
 - **Seasonal Variation**: Both series show seasonal variations reflecting changes in daylight hours and weather throughout the year
-
----
-
-## ARIMA Methodology
-
-### What is ARIMA?
-
-ARIMA stands for **AutoRegressive Integrated Moving Average** - a class of statistical models used for time series analysis and forecasting. It's particularly effective for univariate time series data that exhibit temporal dependencies.
-
-### ARIMA Components
-
-An ARIMA model is characterized by three parameters: **ARIMA(p, d, q)**
-
-#### 1. **p - AutoRegressive (AR) Term**
-
-- **Definition**: Number of lag observations (past values) used as predictors
-- **Purpose**: Captures linear relationship between current value and its past values
-- **Interpretation**: AR(p) means the current value depends on the previous p values
-- **Example**: AR(2) uses the two most recent historical values to predict the next value
-
-#### 2. **d - Integrated (I) Term**
-
-- **Definition**: Number of differencing operations required to make the time series stationary
-- **Purpose**: Removes trends and makes the series stationary (constant mean and variance)
-- **Interpretation**:
-  - d=0: Series is already stationary, no differencing needed
-  - d=1: First-order differencing (differences between consecutive values)
-  - d=2: Second-order differencing (differences of differences)
-- **Why Important**: ARIMA requires stationary data to function properly
-
-#### 3. **q - Moving Average (MA) Term**
-
-- **Definition**: Number of lagged forecast errors used in prediction
-- **Purpose**: Captures the effect of random shocks and prediction errors
-- **Interpretation**: MA(q) includes the q most recent past model errors
-- **Example**: MA(2) uses the two most recent error terms
-
-### Statistical Foundations
-
-#### Stationarity
-
-A time series is **stationary** if:
-
-- Its mean is constant over time
-- Its variance is constant over time
-- Its autocorrelation structure doesn't change over time
-
-Why stationarity matters: Non-stationary series have undefined statistical properties and can produce spurious correlations. ARIMA explicitly handles this through differencing.
-
-#### Augmented Dickey-Fuller (ADF) Test
-
-- **Purpose**: Statistical test to check if a time series is stationary
-- **Null Hypothesis**: Time series is non-stationary
-- **Decision Rule**:
-  - If p-value is below 0.05: Reject null hypothesis → series IS stationary
-  - If p-value ≥ 0.05: Fail to reject null hypothesis → series is NOT stationary
-
-#### Autocorrelation Function (ACF)
-
-- **Purpose**: Measures correlation between observations at different lags
-- **Usage**: Helps determine the q parameter (MA term)
-- **Interpretation**: Sharp drop in ACF suggests lower q values; gradual decay suggests higher q values
-
-#### Partial Autocorrelation Function (PACF)
-
-- **Purpose**: Measures correlation between observations at different lags, removing intermediate lags
-- **Usage**: Helps determine the p parameter (AR term)
-- **Interpretation**: Sharp drop in PACF suggests lower p values; gradual decay suggests higher p values
 
 ---
 
@@ -194,7 +133,75 @@ print(data.isnull().sum())
 
 ---
 
-## Model Development
+## ARIMA Methodology
+
+### What is ARIMA?
+
+ARIMA stands for **AutoRegressive Integrated Moving Average** - a class of statistical models used for time series analysis and forecasting. It's particularly effective for univariate time series data that exhibit temporal dependencies.
+
+### ARIMA Components
+
+An ARIMA model is characterized by three parameters: **ARIMA(p, d, q)**
+
+#### 1. **p - AutoRegressive (AR) Term**
+
+- **Definition**: Number of lag observations (past values) used as predictors
+- **Purpose**: Captures linear relationship between current value and its past values
+- **Interpretation**: AR(p) means the current value depends on the previous p values
+- **Example**: AR(2) uses the two most recent historical values to predict the next value
+
+#### 2. **d - Integrated (I) Term**
+
+- **Definition**: Number of differencing operations required to make the time series stationary
+- **Purpose**: Removes trends and makes the series stationary (constant mean and variance)
+- **Interpretation**:
+  - d=0: Series is already stationary, no differencing needed
+  - d=1: First-order differencing (differences between consecutive values)
+  - d=2: Second-order differencing (differences of differences)
+- **Why Important**: ARIMA requires stationary data to function properly
+
+#### 3. **q - Moving Average (MA) Term**
+
+- **Definition**: Number of lagged forecast errors used in prediction
+- **Purpose**: Captures the effect of random shocks and prediction errors
+- **Interpretation**: MA(q) includes the q most recent past model errors
+- **Example**: MA(2) uses the two most recent error terms
+
+### Statistical Foundations
+
+#### Stationarity
+
+A time series is **stationary** if:
+
+- Its mean is constant over time
+- Its variance is constant over time
+- Its autocorrelation structure doesn't change over time
+
+Why stationarity matters: Non-stationary series have undefined statistical properties and can produce spurious correlations. ARIMA explicitly handles this through differencing.
+
+#### Augmented Dickey-Fuller (ADF) Test
+
+- **Purpose**: Statistical test to check if a time series is stationary
+- **Null Hypothesis**: Time series is non-stationary
+- **Decision Rule**:
+  - If p-value is below 0.05: Reject null hypothesis → series IS stationary
+  - If p-value ≥ 0.05: Fail to reject null hypothesis → series is NOT stationary
+
+#### Autocorrelation Function (ACF)
+
+- **Purpose**: Measures correlation between observations at different lags
+- **Usage**: Helps determine the q parameter (MA term)
+- **Interpretation**: Sharp drop in ACF suggests lower q values; gradual decay suggests higher q values
+
+#### Partial Autocorrelation Function (PACF)
+
+- **Purpose**: Measures correlation between observations at different lags, removing intermediate lags
+- **Usage**: Helps determine the p parameter (AR term)
+- **Interpretation**: Sharp drop in PACF suggests lower p values; gradual decay suggests higher p values
+
+---
+
+## ARIMA Model Development
 
 ### Step 1: Test for Stationarity
 
@@ -328,7 +335,7 @@ print(f"ARIMA(2,2,2) RMSE: {rmse3:.2f}")
 
 ---
 
-## Results and Evaluation
+## ARIMA Results and Evaluation
 
 ### IT_load_new Results
 
@@ -418,7 +425,7 @@ plt.show()
 
 ---
 
-## Complete Code Walkthrough
+## ARIMA Code Walkthrough
 
 ### Full Notebook Structure
 
@@ -702,127 +709,7 @@ plt.show()
 
 ---
 
-## Installation and Setup
-
-### Prerequisites
-
-- Python 3.7 or higher
-- pip or conda package manager
-
-### Required Libraries
-
-```bash
-# Install all required packages
-pip install pandas numpy matplotlib scikit-learn statsmodels
-```
-
-Or using conda:
-
-```bash
-conda install pandas numpy matplotlib scikit-learn statsmodels
-```
-
-### Package Versions (Recommended)
-
-```
-pandas>=1.0.0           # Data manipulation
-numpy>=1.18.0           # Numerical computing
-matplotlib>=3.1.0       # Data visualization
-scikit-learn>=0.22.0    # Machine learning (metrics)
-statsmodels>=0.12.0     # Time series analysis & ARIMA
-```
-
-### Virtual Environment Setup (Recommended)
-
-```bash
-# Create virtual environment
-python -m venv arima_env
-
-# Activate environment
-# On macOS/Linux:
-source arima_env/bin/activate
-
-# On Windows:
-arima_env\Scripts\activate
-
-# Install packages
-pip install -r requirements.txt
-```
-
-**requirements.txt** file content:
-
-```
-pandas>=1.0.0
-numpy>=1.18.0
-matplotlib>=3.1.0
-scikit-learn>=0.22.0
-statsmodels>=0.12.0
-```
-
----
-
-## How to Run
-
-### Step 1: Prepare Your Environment
-
-```bash
-# Navigate to project directory
-cd /Users/sonnie/Dev/KI/Timeseries_weather
-
-# Activate virtual environment (if using one)
-source arima_env/bin/activate
-
-# Install dependencies (if not already installed)
-pip install -r requirements.txt
-```
-
-### Step 2: Launch Jupyter Notebook
-
-```bash
-# Start Jupyter Notebook
-jupyter notebook
-
-# Or use JupyterLab for enhanced interface
-jupyter lab
-```
-
-### Step 3: Open and Run the Notebook
-
-1. Navigate to: `Use_Case_1_Energy_Demand_Forecasting_using_ARIMA.ipynb`
-2. Click to open the notebook
-3. Run cells sequentially from top to bottom:
-   - Press `Shift + Enter` to run current cell and move to next
-   - Or use "Run All" from the Run menu
-
-### Step 4: Explore Results
-
-- Interactive plots will appear inline
-- Review RMSE metrics
-- Analyze actual vs predicted visualizations
-
-### Running Individual Notebooks vs Terminal
-
-**Jupyter Notebook (Recommended)**:
-
-```bash
-jupyter notebook Use_Case_1_Energy_Demand_Forecasting_using_ARIMA.ipynb
-```
-
-- Interactive environment
-- Visual outputs inline
-- Can run cells individually
-- Better for exploration
-
-**From Python Script**:
-
-```bash
-# Create script version: run_arima.py
-python run_arima.py
-```
-
----
-
-## Key Findings
+## ARIMA Key Findings
 
 ### Finding 1: Stationarity confirmed for Both Series
 
@@ -866,7 +753,7 @@ python run_arima.py
 
 ---
 
-## Future Improvements
+## ARIMA Future Improvements
 
 ### Short-term Enhancements
 
@@ -1004,127 +891,6 @@ predictions, conf_int = fitted.get_prediction(start=start, end=end).summary_fram
 
 ---
 
-## References
-
-### Key Concepts
-
-- **ARIMA Theory**: Box & Jenkins (1970) - "Time Series Analysis: Forecasting and Control"
-- **Stationarity**: Dickey & Fuller (1979) - Unit Root Tests
-- **ACF/PACF**: Identified from autocorrelation analysis
-
-### Libraries Documentation
-
-- **Statsmodels**: https://www.statsmodels.org/stable/tsa.html
-- **Pandas**: https://pandas.pydata.org/docs/
-- **Scikit-learn**: https://scikit-learn.org/stable/
-- **Matplotlib**: https://matplotlib.org/stable/contents.html
-
-### Related Use Cases
-
-- Energy demand forecasting
-- Stock price prediction
-- Weather forecasting
-- Traffic flow prediction
-- Any univariate time series with temporal dependencies
-
----
-
-## Troubleshooting
-
-### Issue 1: "Module not found" error
-
-```
-ModuleNotFoundError: No module named 'statsmodels'
-```
-
-**Solution**:
-
-```bash
-pip install statsmodels --upgrade
-```
-
-### Issue 2: Missing data warnings
-
-```
-FutureWarning: Passing series objects to statsmodels
-```
-
-**Solution**: Explicitly convert to numpy array
-
-```python
-adf_test(data['IT_load_new'].values)
-```
-
-### Issue 3: ARIMA fitting errors
-
-```
-ValueError: The order (p,d,q) leads to a non-stationary process
-```
-
-**Solution**: Increase differencing (d parameter)
-
-```python
-model = ARIMA(train, order=(2,1,2))  # Try d=1 instead of d=0
-```
-
-### Issue 4: Predictions look flat
-
-**Possible Causes**:
-
-- Model overfits to mean
-- Parameters (p,q) too small
-- Try increasing p or q values
-
----
-
-## Contact & Contributing
-
-For questions, issues, or improvements:
-
-1. Review the complete notebook for latest implementations
-2. Check stationarity before model selection
-3. Always use train/test split to evaluate fairly
-4. Consider multiple ARIMA configurations
-
----
-
-## License & Acknowledgments
-
-This analysis is based on:
-
-- Italian energy grid data (2016)
-- ARIMA methodology from classical time series analysis
-- Open-source Python libraries (pandas, statsmodels, scikit-learn)
-
-**Dataset Source**: TimeSeries_TotalSolarGen_and_Load_IT_2016.csv
-
----
-
-**Last Updated**: March 2026
-**Version**: 1.0
-**Status**: Complete and Production-Ready
-
----
-
-# Time Series Analysis and Forecasting with XGBoost
-
-## Project Overview
-
-This project demonstrates **time series forecasting using XGBoost (eXtreme Gradient Boosting)**, an advanced ensemble machine learning algorithm, on energy demand and solar generation data for Italy in 2016. The goal is to:
-
-- Compare machine learning (XGBoost) vs statistical (ARIMA) approaches to time series forecasting
-- Build predictive models using engineered features from historical time series data
-- Evaluate model performance using multiple metrics (RMSE, MAE, R², MAPE)
-- Analyze feature importance to understand what drives energy predictions
-- Provide deep diagnostics and error analysis
-
-The analysis focuses on two key time series:
-
-1. **IT_load_new**: Electricity load/demand in Italy
-2. **IT_solar_generation**: Solar power generation in Italy
-
----
-
 ## XGBoost vs ARIMA
 
 ### Key Differences
@@ -1157,34 +923,6 @@ The analysis focuses on two key time series:
 - You can engineer features effectively
 - Accuracy is the primary goal
 - You have sufficient computational resources
-
----
-
-## Dataset Description
-
-### Data Source
-
-**File**: `TimeSeries_TotalSolarGen_and_Load_IT_2016.csv`
-
-### Data Characteristics
-
-- **Time Series Data**: Complete year 2016 (365 days)
-- **Granularity**: Hourly measurements
-- **Total Observations**: Approximately 8,760 hours (365 days × 24 hours)
-
-### Features
-
-| Column Name           | Description                        | Unit            |
-| --------------------- | ---------------------------------- | --------------- |
-| `utc_timestamp`       | UTC timestamp for each observation | ISO 8601 Format |
-| `IT_load_new`         | Electrical load/demand in Italy    | MW (Megawatts)  |
-| `IT_solar_generation` | Solar power generation in Italy    | MW (Megawatts)  |
-
-### Data Patterns
-
-- **Load**: Daily cycles, weekly patterns (weekday vs weekend), random variations
-- **Solar Generation**: Strict diurnal pattern (sunrise-sunset), seasonal variation
-- **Temporal Dependencies**: Strong correlation with past values (hourly patterns repeat)
 
 ---
 
@@ -1338,65 +1076,7 @@ Features for IT_load_new:
 
 ---
 
-## Data Preprocessing
-
-### Step 1: Import Libraries and Load Data
-
-```python
-import pandas as pd
-import numpy as np
-import matplotlib.pyplot as plt
-import xgboost as xgb
-from sklearn.metrics import mean_squared_error, mean_absolute_error
-from sklearn.metrics import r2_score, mean_absolute_percentage_error
-from math import sqrt
-
-# Load the data
-data = pd.read_csv('TimeSeries_TotalSolarGen_and_Load_IT_2016.csv')
-data.head()
-```
-
-**Key Libraries**:
-
-- **pandas**: Data manipulation
-- **numpy**: Numerical operations
-- **matplotlib**: Visualization
-- **xgboost**: XGBoost implementation
-- **sklearn.metrics**: Evaluation metrics
-
-### Step 2: Convert Timestamps and Visualize
-
-```python
-# Convert to datetime
-data['utc_timestamp'] = pd.to_datetime(data['utc_timestamp'])
-
-# Visualize
-plt.figure(figsize=(14,6))
-plt.plot(data['utc_timestamp'], data['IT_load_new'], label='Load')
-plt.plot(data['utc_timestamp'], data['IT_solar_generation'], label='Solar')
-plt.xlabel('Time')
-plt.ylabel('Value (MW)')
-plt.legend()
-plt.title('Load and Solar Generation over Time')
-plt.show()
-```
-
-### Step 3: Handle Missing Values
-
-```python
-# Check for missing values
-print("Missing values:")
-print(data.isnull().sum())
-
-# Fill missing values using forward fill
-data['IT_load_new'] = data['IT_load_new'].ffill()
-data['IT_solar_generation'] = data['IT_solar_generation'].ffill()
-
-print("\nMissing values after filling:")
-print(data.isnull().sum())
-```
-
-**Forward Fill Rationale**: Propagates last known value forward, appropriate for hourly energy data where consecutive values are typically similar.
+## XGBoost Feature Creation
 
 ### Step 4: Feature Engineering
 
@@ -1419,7 +1099,7 @@ print(f"Feature matrix shape: {data_solar.shape}")
 
 ---
 
-## Model Development
+## XGBoost Model Development
 
 ### Step 1: Prepare Data for IT_load_new
 
@@ -1528,7 +1208,7 @@ mape_solar = mean_absolute_percentage_error(y_test_solar, predictions_solar)
 
 ---
 
-## Results and Evaluation
+## XGBoost Results and Evaluation
 
 ### Evaluation Metrics
 
@@ -1620,7 +1300,7 @@ plt.show()
 
 ---
 
-## Complete Code Walkthrough
+## XGBoost Code Walkthrough
 
 ### Section 1: Basic Setup and Data Loading
 
@@ -2049,107 +1729,7 @@ plt.show()
 
 ---
 
-## Installation and Setup
-
-### Prerequisites
-
-- Python 3.7 or higher
-- pip or conda package manager
-
-### Required Libraries
-
-```bash
-# Install using pip
-pip install pandas numpy matplotlib scikit-learn xgboost scipy
-```
-
-Or using conda:
-
-```bash
-conda install pandas numpy matplotlib scikit-learn xgboost scipy
-```
-
-### Recommended Package Versions
-
-```
-pandas>=1.0.0           # Data manipulation
-numpy>=1.18.0           # Numerical computing
-matplotlib>=3.1.0       # Visualization
-scikit-learn>=0.22.0    # Machine learning utilities
-xgboost>=1.5.0          # XGBoost implementation
-scipy>=1.5.0            # Statistical functions
-```
-
-### Virtual Environment Setup (Recommended)
-
-```bash
-# Create virtual environment
-python -m venv xgboost_env
-
-# Activate environment
-# On macOS/Linux:
-source xgboost_env/bin/activate
-
-# On Windows:
-xgboost_env\Scripts\activate
-
-# Install packages
-pip install -r requirements.txt
-```
-
-**requirements.txt**:
-
-```
-pandas>=1.0.0
-numpy>=1.18.0
-matplotlib>=3.1.0
-scikit-learn>=0.22.0
-xgboost>=1.5.0
-scipy>=1.5.0
-```
-
----
-
-## How to Run
-
-### Step 1: Prepare Your Environment
-
-```bash
-# Navigate to project directory
-cd /Users/sonnie/Dev/KI/Timeseries_weather
-
-# Activate virtual environment
-source xgboost_env/bin/activate
-
-# Install dependencies
-pip install -r requirements.txt
-```
-
-### Step 2: Launch Jupyter Notebook
-
-```bash
-# Start Jupyter Notebook
-jupyter notebook
-
-# Or use JupyterLab
-jupyter lab
-```
-
-### Step 3: Open and Run the XGBoost Notebook
-
-1. Open: `Use_Case_2_Energy_Demand_Forecasting_using_XGBoost.ipynb`
-2. Run cells sequentially (Shift + Enter)
-3. Observe real-time outputs and visualizations
-
-### Step 4: Monitor Model Training
-
-- Training progress printed to console
-- Visualizations displayed inline
-- Metrics calculated and displayed after each model
-
----
-
-## Key Findings
+## XGBoost Key Findings
 
 ### Finding 1: XGBoost Captures Non-linear Patterns
 
@@ -2271,7 +1851,7 @@ ensemble_rmse = sqrt(mean_squared_error(y_test, ensemble_pred))
 
 ---
 
-## Future Improvements
+## XGBoost Future Improvements
 
 ### Short-term Enhancements
 
@@ -2445,9 +2025,178 @@ predictive_power increases significantly
 
 ---
 
+## Installation and Setup
+
+### Prerequisites
+
+- Python 3.7 or higher
+- pip or conda package manager
+
+### Required Libraries
+
+```bash
+# Install all required packages
+pip install pandas numpy matplotlib scikit-learn statsmodels xgboost scipy
+```
+
+Or using conda:
+
+```bash
+conda install pandas numpy matplotlib scikit-learn statsmodels xgboost scipy
+```
+
+### Package Versions (Recommended)
+
+```
+pandas>=1.0.0           # Data manipulation
+numpy>=1.18.0           # Numerical computing
+matplotlib>=3.1.0       # Data visualization
+scikit-learn>=0.22.0    # Machine learning (metrics)
+statsmodels>=0.12.0     # Time series analysis & ARIMA
+xgboost>=1.5.0          # XGBoost implementation
+scipy>=1.5.0            # Statistical functions
+```
+
+### Virtual Environment Setup (Recommended)
+
+```bash
+# Create virtual environment
+python -m venv forecast_env
+
+# Activate environment
+# On macOS/Linux:
+source forecast_env/bin/activate
+
+# On Windows:
+forecast_env\Scripts\activate
+
+# Install packages
+pip install -r requirements.txt
+```
+
+**requirements.txt** file content:
+
+```
+pandas>=1.0.0
+numpy>=1.18.0
+matplotlib>=3.1.0
+scikit-learn>=0.22.0
+statsmodels>=0.12.0
+xgboost>=1.5.0
+scipy>=1.5.0
+```
+
+---
+
+## How to Run
+
+### Step 1: Prepare Your Environment
+
+```bash
+# Navigate to project directory
+cd /Users/sonnie/Dev/KI/Timeseries_weather
+
+# Activate virtual environment (if using one)
+source forecast_env/bin/activate
+
+# Install dependencies (if not already installed)
+pip install -r requirements.txt
+```
+
+### Step 2: Launch Jupyter Notebook
+
+```bash
+# Start Jupyter Notebook
+jupyter notebook
+
+# Or use JupyterLab for enhanced interface
+jupyter lab
+```
+
+### Step 3: Open and Run the Notebook
+
+1. Navigate to `Use_Case_1_Energy_Demand_Forecasting_using_ARIMA.ipynb` (ARIMA) or `Use_Case_2_Energy_Demand_Forecasting_using_XGBoost.ipynb` (XGBoost)
+2. Click to open the notebook
+3. Run cells sequentially from top to bottom:
+   - Press `Shift + Enter` to run current cell and move to next
+   - Or use "Run All" from the Run menu
+
+### Step 4: Explore Results
+
+- Interactive plots will appear inline
+- Review RMSE metrics
+- XGBoost: training progress is printed to the console, and metrics are shown after each model
+- Analyze actual vs predicted visualizations
+
+### Running Individual Notebooks vs Terminal
+
+**Jupyter Notebook (Recommended)**:
+
+```bash
+jupyter notebook Use_Case_1_Energy_Demand_Forecasting_using_ARIMA.ipynb
+```
+
+- Interactive environment
+- Visual outputs inline
+- Can run cells individually
+- Better for exploration
+
+**From Python Script**:
+
+```bash
+# Create script version: run_arima.py
+python run_arima.py
+```
+
+---
+
 ## Troubleshooting
 
-### Issue 1: "XGBoost not installed"
+### Issue 1: "Module not found" error
+
+```
+ModuleNotFoundError: No module named 'statsmodels'
+```
+
+**Solution**:
+
+```bash
+pip install statsmodels --upgrade
+```
+
+### Issue 2: Missing data warnings
+
+```
+FutureWarning: Passing series objects to statsmodels
+```
+
+**Solution**: Explicitly convert to numpy array
+
+```python
+adf_test(data['IT_load_new'].values)
+```
+
+### Issue 3: ARIMA fitting errors
+
+```
+ValueError: The order (p,d,q) leads to a non-stationary process
+```
+
+**Solution**: Increase differencing (d parameter)
+
+```python
+model = ARIMA(train, order=(2,1,2))  # Try d=1 instead of d=0
+```
+
+### Issue 4: Predictions look flat
+
+**Possible Causes**:
+
+- Model overfits to mean
+- Parameters (p,q) too small
+- Try increasing p or q values
+
+### Issue 5: "XGBoost not installed"
 
 ```
 ModuleNotFoundError: No module named 'xgboost'
@@ -2459,7 +2208,7 @@ ModuleNotFoundError: No module named 'xgboost'
 pip install xgboost --upgrade
 ```
 
-### Issue 2: Memory issues with feature creation
+### Issue 6: Memory issues with feature creation
 
 ```
 MemoryError: Unable to allocate memory
@@ -2471,7 +2220,7 @@ MemoryError: Unable to allocate memory
 data_load = create_features(data, 'IT_load_new', lags=12)  # Reduce from 24
 ```
 
-### Issue 3: Model overfitting (great training, poor test performance)
+### Issue 7: Model overfitting (great training, poor test performance)
 
 **Solution**: Increase regularization
 
@@ -2484,7 +2233,7 @@ model = xgb.XGBRegressor(
 )
 ```
 
-### Issue 4: Slow training
+### Issue 8: Slow training
 
 **Solution**: Reduce tree count or use GPU
 
@@ -2515,12 +2264,56 @@ model = xgb.XGBRegressor(
 - **Textbook**: Hyndman & Athanasopoulos (2021) - "Forecasting: Principles and Practice"
 - **Feature Engineering**: https://machinelearningmastery.com/time-series-features-extract-engineering/
 
+### Key Concepts
+
+- **ARIMA Theory**: Box & Jenkins (1970) - "Time Series Analysis: Forecasting and Control"
+- **Stationarity**: Dickey & Fuller (1979) - Unit Root Tests
+- **ACF/PACF**: Identified from autocorrelation analysis
+
 ### Libraries Documentation
 
+- **Statsmodels**: https://www.statsmodels.org/stable/tsa.html
+- **Pandas**: https://pandas.pydata.org/docs/
 - **XGBoost**: https://xgboost.readthedocs.io/en/latest/
 - **Scikit-learn**: https://scikit-learn.org/stable/
-- **Pandas**: https://pandas.pydata.org/docs/
 - **Matplotlib**: https://matplotlib.org/stable/contents.html
+
+### Related Use Cases
+
+- Energy demand forecasting
+- Stock price prediction
+- Weather forecasting
+- Traffic flow prediction
+- Any univariate time series with temporal dependencies
+
+---
+
+## Contact & Contributing
+
+For questions, issues, or improvements:
+
+1. Review the complete notebook for latest implementations
+2. Check stationarity before model selection
+3. Always use train/test split to evaluate fairly
+4. Consider multiple ARIMA configurations
+
+---
+
+## License & Acknowledgments
+
+This analysis is based on:
+
+- Italian energy grid data (2016)
+- ARIMA methodology from classical time series analysis
+- Open-source Python libraries (pandas, statsmodels, scikit-learn)
+
+**Dataset Source**: TimeSeries_TotalSolarGen_and_Load_IT_2016.csv
+
+---
+
+**Last Updated**: March 2026
+**Version**: 1.0
+**Status**: Complete and Production-Ready
 
 ---
 

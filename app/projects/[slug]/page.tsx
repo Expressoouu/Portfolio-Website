@@ -16,6 +16,6 @@ export default async function ProjectPage({ params }: PageProps) {
   const { content, data } = matter(source);
 
   return (
-    <ProjectMarkdown title={String(data.title ?? slug)} source={content} />
+    <ProjectMarkdown title={String(data.title ?? slug).replace(/\.$/, "")} source={content} />
   );
 }

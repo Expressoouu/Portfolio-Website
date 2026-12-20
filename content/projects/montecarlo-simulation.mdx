@@ -91,6 +91,21 @@ Variance-reduction comparison (500K paths each, standard-error reduction vs. pla
 
 Each run also prints an ASCII histogram preview of the payoff and short-rate distributions directly in the terminal, and writes a full interactive `report.html` with path charts, histograms, and a convergence plot.
 
+### Charts from the report
+
+The eight charts below come straight from the generated `report.html`.
+
+<div className="grid grid-cols-1 md:grid-cols-2 gap-4 not-prose">
+<img src="/images/projects/montecarlo-simulation/price-paths.png" alt="Simulated price paths: GBM and Heston" loading="lazy" className="w-full h-auto rounded-xl border border-jazz-line m-0" />
+<img src="/images/projects/montecarlo-simulation/final-distribution.png" alt="Final price distribution" loading="lazy" className="w-full h-auto rounded-xl border border-jazz-line m-0" />
+<img src="/images/projects/montecarlo-simulation/option-convergence.png" alt="Option price convergence" loading="lazy" className="w-full h-auto rounded-xl border border-jazz-line m-0" />
+<img src="/images/projects/montecarlo-simulation/pnl-var.png" alt="P&L distribution with VaR and CVaR" loading="lazy" className="w-full h-auto rounded-xl border border-jazz-line m-0" />
+<img src="/images/projects/montecarlo-simulation/variance-reduction.png" alt="Variance reduction comparison: plain MC, antithetic, quasi-MC (Halton) and control variate" loading="lazy" className="w-full h-auto rounded-xl border border-jazz-line m-0" />
+<img src="/images/projects/montecarlo-simulation/var-term-structure.png" alt="VaR term structure" loading="lazy" className="w-full h-auto rounded-xl border border-jazz-line m-0" />
+<img src="/images/projects/montecarlo-simulation/cir-rates.png" alt="CIR interest rate simulation" loading="lazy" className="w-full h-auto rounded-xl border border-jazz-line m-0" />
+<img src="/images/projects/montecarlo-simulation/portfolio-pnl.png" alt="Portfolio P&L distribution, 10 correlated assets" loading="lazy" className="w-full h-auto rounded-xl border border-jazz-line m-0" />
+</div>
+
 ---
 
 ## Project structure

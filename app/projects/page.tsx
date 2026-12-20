@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import Eyebrow from "../components/site/Eyebrow";
@@ -66,9 +67,19 @@ export default function ProjectsPage() {
           {filtered.map((project) => (
             <article
               key={project.slug}
-              className="glass-panel flex flex-col overflow-hidden"
+              className="glass-panel relative flex flex-col overflow-hidden focus-within:border-jazz-accent"
             >
-              <div className="h-[180px] shrink-0 border-b border-jazz-line glass-inset-placeholder" />
+              <div className="relative h-[180px] shrink-0 border-b border-jazz-line glass-inset-placeholder overflow-hidden">
+                {project.cover ? (
+                  <Image
+                    src={project.cover}
+                    alt={`${project.title} cover`}
+                    fill
+                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover"
+                  />
+                ) : null}
+              </div>
               <div className="flex-grow p-7 flex flex-col gap-3">
                 <Eyebrow>{project.category}</Eyebrow>
                 <h3 className="font-serif font-normal text-3xl leading-[1.08] text-jazz-fg m-0">
@@ -90,7 +101,7 @@ export default function ProjectsPage() {
                   </div>
                   <Link
                     href={`/projects/${project.slug}`}
-                    className="font-mono text-xs uppercase tracking-[0.12em] text-jazz-fg no-underline hover:opacity-78 transition-opacity"
+                    className="font-mono text-xs uppercase tracking-[0.12em] text-jazz-fg no-underline hover:opacity-78 transition-opacity after:absolute after:inset-0 after:content-[''] focus-visible:shadow-none"
                   >
                     View project →
                   </Link>
