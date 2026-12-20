@@ -1,0 +1,106 @@
+---
+title: VielGeld
+---
+
+# VielGeld
+
+A minimal budget app for one person, built as an installable offline-first PWA. Log money coming in, tick off fixed payments as they happen, track spending by category, and watch the balance roll over from month to month. There is no account, no bank connection and no backend: all data stays in the browser.
+
+[Github](https://github.com/Expressoouu/VielGeld)
+
+It answers one question: **how much can I spend today without running out before the month does?** Nothing is deducted behind your back. A salary is not "credited" on the 1st, and a rent payment is not "taken" until its day has actually come (or you say it has).
+
+---
+
+## Features
+
+**Balance and income**
+
+- Current balance: type what you actually have and the app logs the difference as a correction, so history stays intact
+- Income is dated, not recurring: each salary or refund is added when the money really arrives
+- Rollover: what is left at the end of a month carries into the next (an overspend carries too), and future months project forward using fixed payments
+
+**Fixed payments you confirm**
+
+- Rent, subscriptions and phone are set up once with a due day and shown in an Upcoming payments card
+- A payment is struck through and counted automatically once its due day passes; day 31 clamps to the last day of shorter months
+- Paid early? Tick it by hand. The checkboxes sit behind a lock that re-locks after every tick, so nothing is ticked by accident
+- Editing or deleting a payment applies from the selected month onward; earlier months keep their numbers
+
+**Spending and stats**
+
+- Quick expense logging with title, amount, category and date, and categories you can rename and extend
+- Safe to spend per day: remaining balance minus payments still to come, divided by the days left in the month
+- Category donut, cumulative spending against budget, and a 12-month history of spent, income and end-of-month balance
+
+**Everything else**
+
+- Light and dark theme, swipe between tabs, any currency
+- Export and import the whole database as JSON, with a confirm step before a restore
+- Installs to the home screen and works offline
+
+---
+
+## Screenshots
+
+Month view, Plan and Stats, in dark and light. Made-up demo data.
+
+<div className="grid grid-cols-2 md:grid-cols-3 gap-4 not-prose">
+<img src="/images/projects/vielgeld/home-dark.png" alt="Month view, dark theme" width="560" height="2189" loading="lazy" className="w-full h-auto rounded-xl border border-jazz-line m-0" />
+<img src="/images/projects/vielgeld/home-light.png" alt="Month view, light theme" width="560" height="2189" loading="lazy" className="w-full h-auto rounded-xl border border-jazz-line m-0" />
+<img src="/images/projects/vielgeld/plan-dark.png" alt="Plan view, dark theme" width="560" height="1943" loading="lazy" className="w-full h-auto rounded-xl border border-jazz-line m-0" />
+<img src="/images/projects/vielgeld/plan-light.png" alt="Plan view, light theme" width="560" height="1943" loading="lazy" className="w-full h-auto rounded-xl border border-jazz-line m-0" />
+<img src="/images/projects/vielgeld/stats-dark.png" alt="Stats view, dark theme" width="560" height="1618" loading="lazy" className="w-full h-auto rounded-xl border border-jazz-line m-0" />
+<img src="/images/projects/vielgeld/stats-light.png" alt="Stats view, light theme" width="560" height="1618" loading="lazy" className="w-full h-auto rounded-xl border border-jazz-line m-0" />
+</div>
+
+---
+
+## How it works
+
+- **Money is integer cents** in storage and logic. Conversion happens only at input and display, so there is no floating-point drift.
+- **The balance is computed, never stored.** `carryOver` sums every earlier month's income minus fixed payments minus expenses, starting at the first month with real data.
+- **History is per month.** A fixed payment is active from a start month through an optional end month. Editing one ends the old entry and starts a new one, so past months are never rewritten.
+- **The selected month lives in the URL** (`?m=2026-10`), so links, the back button and reloads all agree.
+- **The budget logic is pure.** `lib/budget.ts` has no React or Dexie imports, which lets Node's built-in test runner exercise it directly.
+- **Storage is reactive.** Dexie over IndexedDB, read through `useLiveQuery`, so every screen updates the moment data changes.
+
+---
+
+## Tech stack
+
+| | |
+| --- | --- |
+| Framework | Next.js 16 (App Router, static export), React 19, TypeScript |
+| Storage | Dexie over IndexedDB |
+| UI | shadcn/ui (Base UI primitives), Tailwind CSS 4, JetBrains Mono |
+| Charts | Recharts |
+| Theming | `next-themes` |
+| PWA | Hand-written service worker and web manifest |
+
+---
+
+## Project structure
+
+```
+app/
+  page.tsx          Month: summary tiles, upcoming payments, income, expenses
+  plan/page.tsx     Balance, fixed payments, categories, currency, backup
+  stats/page.tsx    Charts
+components/
+  shell.tsx         header, month arrows, bottom tabs, swipe navigation
+  backup.tsx        JSON export / import
+lib/
+  db.ts             Dexie schema
+  budget.ts         pure logic: summarize, carryOver, isPaid, month helpers
+  hooks.ts          useMonth and useMonthData (live query)
+  money.ts          toCents / fmt, the only place money is converted
+public/
+  sw.js             network-first service worker, manifest, icons
+```
+
+---
+
+## Privacy
+
+Everything is stored locally in the browser. There are no analytics, no network calls for your data and no accounts. Moving between devices is done with the JSON export and import, since there is no sync.

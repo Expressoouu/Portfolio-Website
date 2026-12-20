@@ -1,0 +1,100 @@
+---
+title: workout.log
+---
+
+# workout.log
+
+A small, fast workout tracker you can install on your phone. Pick a schedule for the day (or build one on the go), tick sets off as you lift, and watch your progress over time. Everything is stored on your device, so it works offline and needs no account or server. Optional sign-in syncs it across devices.
+
+[Github](https://github.com/Expressoouu/workout.log)
+
+---
+
+## Features
+
+**Logging**
+
+- Daily schedules: named schedules (Push, Pull, Legs) with preset sets, reps and weights, started with a tap, or a custom workout where exercises are added as you go
+- Edit reps and kg per set and tick them off; every change saves immediately
+- Finish a workout to lock it read-only, and reopen it if you finished by mistake
+- Swipe left or right on the Today screen to move through the calendar and review or fill in past days
+- Last lifted weights: a history button on every exercise shows the last three sessions (sets, reps, top weight) so you know what to lift today
+
+**Exercises and progress**
+
+- 210 built-in exercises grouped by muscle in collapsible sections with search; add, rename or delete your own
+- Progress charts: top set and volume per exercise over time, weekly volume and lifetime totals. Only sets you ticked count.
+- Demo data: load five weeks of sample workouts to preview the charts, then remove them without touching real data
+
+**App**
+
+- Installable PWA with an install prompt on Android and desktop, an Add to Home Screen hint on iOS, and offline use after the first visit
+- Light and dark mode following the device
+- Responsive: bottom tab bar on phones, tabs in the header with multi-column layouts on tablets and desktops
+- Export and import all data as JSON
+- Optional sync across devices with Dexie Cloud, off unless configured
+
+---
+
+## Screenshots
+
+Captured at iPhone 17 Pro Max size with demo data loaded. Pick a schedule, log a workout, choose exercises, finish, then schedules, the schedule editor, exercises, progress and last lifts.
+
+<div className="grid grid-cols-2 md:grid-cols-4 gap-4 not-prose">
+<img src="/images/projects/workout-log/01-today-pick-schedule-dark.png" alt="Pick a schedule, dark theme" width="480" height="1043" loading="lazy" className="w-full h-auto rounded-xl border border-jazz-line m-0" />
+<img src="/images/projects/workout-log/02-today-workout-dark.png" alt="Workout in progress, dark theme" width="480" height="1043" loading="lazy" className="w-full h-auto rounded-xl border border-jazz-line m-0" />
+<img src="/images/projects/workout-log/03-today-exercise-picker-dark.png" alt="Exercise picker, dark theme" width="480" height="1043" loading="lazy" className="w-full h-auto rounded-xl border border-jazz-line m-0" />
+<img src="/images/projects/workout-log/04-today-finish-dialog-dark.png" alt="Finish workout dialog, dark theme" width="480" height="1043" loading="lazy" className="w-full h-auto rounded-xl border border-jazz-line m-0" />
+<img src="/images/projects/workout-log/05-today-finished-workout-dark.png" alt="Finished workout, dark theme" width="480" height="1043" loading="lazy" className="w-full h-auto rounded-xl border border-jazz-line m-0" />
+<img src="/images/projects/workout-log/06-schedules-dark.png" alt="Schedules, dark theme" width="480" height="1043" loading="lazy" className="w-full h-auto rounded-xl border border-jazz-line m-0" />
+<img src="/images/projects/workout-log/07-schedule-editor-dark.png" alt="Schedule editor, dark theme" width="480" height="1043" loading="lazy" className="w-full h-auto rounded-xl border border-jazz-line m-0" />
+<img src="/images/projects/workout-log/09-exercises-expanded-dark.png" alt="Exercise library, dark theme" width="480" height="1043" loading="lazy" className="w-full h-auto rounded-xl border border-jazz-line m-0" />
+<img src="/images/projects/workout-log/10-progress-dark.png" alt="Progress charts, dark theme" width="480" height="1043" loading="lazy" className="w-full h-auto rounded-xl border border-jazz-line m-0" />
+<img src="/images/projects/workout-log/11-progress-weekly-dark.png" alt="Weekly volume, dark theme" width="480" height="1043" loading="lazy" className="w-full h-auto rounded-xl border border-jazz-line m-0" />
+<img src="/images/projects/workout-log/12-last-lifts-dark.png" alt="Last lifted weights, dark theme" width="480" height="1043" loading="lazy" className="w-full h-auto rounded-xl border border-jazz-line m-0" />
+<img src="/images/projects/workout-log/08-exercises-dark.png" alt="Exercises, dark theme" width="480" height="1043" loading="lazy" className="w-full h-auto rounded-xl border border-jazz-line m-0" />
+</div>
+
+### Light theme
+
+<div className="grid grid-cols-2 md:grid-cols-4 gap-4 not-prose">
+<img src="/images/projects/workout-log/01-today-pick-schedule-light.png" alt="Pick a schedule, light theme" width="480" height="1043" loading="lazy" className="w-full h-auto rounded-xl border border-jazz-line m-0" />
+<img src="/images/projects/workout-log/02-today-workout-light.png" alt="Workout in progress, light theme" width="480" height="1043" loading="lazy" className="w-full h-auto rounded-xl border border-jazz-line m-0" />
+<img src="/images/projects/workout-log/08-exercises-light.png" alt="Exercises, light theme" width="480" height="1043" loading="lazy" className="w-full h-auto rounded-xl border border-jazz-line m-0" />
+<img src="/images/projects/workout-log/10-progress-light.png" alt="Progress charts, light theme" width="480" height="1043" loading="lazy" className="w-full h-auto rounded-xl border border-jazz-line m-0" />
+</div>
+
+---
+
+## How it's built
+
+- **Static Next.js.** App Router with a static export: `npm run build` produces plain files in `out/` that any static host can serve.
+- **Local-first data.** Browser IndexedDB via Dexie, with string (UUID) ids. The exercise library and starter schedules are seeded once per device with fixed ids, so seeding and sync never create duplicates.
+- **Optional sync.** `dexie-cloud-addon` adds sign-in and cross-device sync when a database URL is configured; a one-time migration moves existing local data to string ids.
+- **Offline.** A small service worker precaches the whole build, with the file list generated at build time by `scripts/precache.js`.
+- **Tested logic.** Stats, demo-data generation and swipe detection are plain functions with unit tests run by `node --test`.
+
+---
+
+## Tech stack
+
+| | |
+| --- | --- |
+| Framework | Next.js (App Router, static export), React 19 |
+| Storage | Dexie over IndexedDB, Dexie Cloud for optional sync |
+| UI | shadcn/ui (Radix, Tailwind CSS v4), Phosphor icons, JetBrains Mono |
+| Charts | Recharts via shadcn's chart component |
+| PWA | Service worker with build-time precache, web manifest |
+
+---
+
+## Project structure
+
+```
+app/          page frame, layout, theme
+components/   screens (today, schedules, exercises, progress) and shadcn/ui
+lib/          db.js (Dexie), migrate.js, defaults.js, stats.js, demo.js,
+              exercise-library.js, my-schedules.js
+public/       manifest, icon, service worker
+scripts/      build-time precache list
+```

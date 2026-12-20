@@ -35,4 +35,22 @@ export const projects: Project[] = [
     tags: ["Python", "ARIMA", "XGBoost", "Time Series"],
     cover: "/images/projects/timeseries-forecasting-weather/cover-load.png",
   },
+  {
+    slug: "vielgeld",
+    title: "VielGeld",
+    category: "Web Dev",
+    description:
+      "A minimal offline-first budget PWA for one person: dated income, fixed payments you confirm, monthly rollover and a safe-to-spend-per-day figure. No account, no backend.",
+    tags: ["Next.js", "TypeScript", "IndexedDB", "PWA"],
+    cover: "/images/projects/vielgeld/cover-gradient.png",
+  },
+  {
+    slug: "workout-log",
+    title: "workout.log",
+    category: "Web Dev",
+    description:
+      "An installable workout tracker that works offline: schedules, set-by-set logging, 210 built-in exercises, progress charts and optional cross-device sync.",
+    tags: ["Next.js", "Dexie", "PWA", "Recharts"],
+    cover: "/images/projects/workout-log/cover-gradient.png",
+  },
 ];
