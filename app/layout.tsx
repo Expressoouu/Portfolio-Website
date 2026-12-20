@@ -1,33 +1,26 @@
 import type { Metadata } from "next";
-import { DM_Sans, IBM_Plex_Mono, Instrument_Serif } from "next/font/google";
+import { DM_Serif_Display, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import SiteNav from "./components/site/SiteNav";
 import SiteFooter from "./components/site/SiteFooter";
-import BackgroundBlobs from "./components/site/BackgroundBlobs";
 
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
 });
 
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-});
-
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
+const displaySerif = DM_Serif_Display({
+  variable: "--font-display-serif",
   subsets: ["latin"],
   weight: ["400"],
   style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
-  title: "Sonny Sarkar — Dev · Guitar",
+  title: "Sonny Sarkar — Quant Dev · Guitar",
   description:
-    "Sonny Sarkar: developer and M.Sc. Data Science student in Hamburg. Real-time systems, data tools, and jazz guitar.",
+    "Sonny Sarkar: quant developer and M.Sc. Data Science student in Hamburg. Low-latency C++, matching engines, Monte Carlo pricing and risk, and jazz guitar.",
 };
 
 export default function RootLayout({
@@ -38,9 +31,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${dmSans.variable} ${plexMono.variable} ${instrumentSerif.variable} antialiased bg-jazz-bg text-jazz-fg font-sans`}
+        className={`${jetbrainsMono.variable} ${displaySerif.variable} antialiased bg-jazz-bg text-jazz-fg font-sans`}
       >
-        <BackgroundBlobs />
         <div className="relative z-10 flex flex-col min-h-screen">
           <SiteNav />
           {children}

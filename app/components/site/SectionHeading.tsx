@@ -15,7 +15,7 @@ export default function SectionHeading({
   return (
     <div className={cn("flex flex-col gap-4", className)}>
       <Eyebrow>{eyebrow}</Eyebrow>
-      <h2 className="font-serif font-normal text-4xl md:text-5xl lg:text-[64px] leading-[1.05] text-jazz-fg m-0">
+      <h2 className="font-serif font-normal text-4xl md:text-5xl lg:text-[44px] leading-[1.05] text-jazz-fg m-0">
         {title}
       </h2>
       {description ? (

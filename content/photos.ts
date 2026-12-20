@@ -11,7 +11,7 @@ export type HeroPhoto = {
 export const heroPhotos: Record<HeroPhoto["key"], HeroPhoto> = {
   home: {
     key: "home",
-    src: "/profile.png",
+    src: "/images/home/profile.png",
     alt: "Sonny Sarkar smiling at a desk",
     position: "50% 30%",
     caption: "Sonny Sarkar · Hamburg",
@@ -20,7 +20,7 @@ export const heroPhotos: Record<HeroPhoto["key"], HeroPhoto> = {
   },
   music: {
     key: "music",
-    src: "/music.jpg",
+    src: "/images/music/practice.jpg",
     alt: "Sonny playing an electric guitar",
     position: "38% 42%",
     caption: "Practice",
@@ -29,7 +29,7 @@ export const heroPhotos: Record<HeroPhoto["key"], HeroPhoto> = {
   },
   fitness: {
     key: "fitness",
-    src: "/fitness.jpg",
+    src: "/images/fitness/training.jpg",
     alt: "Sonny after a training session",
     position: "50% 8%",
     caption: "Training",

@@ -16,8 +16,8 @@ export default function ProjectMarkdown({
   source,
 }: ProjectMarkdownProps) {
   return (
-    <article className="mx-auto max-w-3xl px-6 md:px-20 py-16">
-      <h1 className="mb-10 font-serif font-normal text-5xl md:text-6xl leading-[1.05] text-jazz-fg">
+    <article className="mx-auto max-w-3xl page-x py-16">
+      <h1 className="mb-10 font-serif font-normal text-3xl md:text-5xl leading-[1.05] text-jazz-fg">
         {title}
       </h1>
 

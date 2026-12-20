@@ -9,7 +9,7 @@ const links = [
 
 export default function SiteFooter() {
   return (
-    <footer className="min-h-[140px] shrink-0 border-t border-jazz-line px-6 md:px-20 py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+    <footer className="min-h-[140px] shrink-0 border-t border-jazz-line page-x py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
       <p className="font-sans text-sm leading-relaxed text-jazz-muted m-0">
         © 2026 Sonny Sarkar · Hamburg, Germany
       </p>

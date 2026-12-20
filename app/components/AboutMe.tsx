@@ -34,7 +34,7 @@ const education: Education[] = [
     year: "2024 - Present",
     title: "M.Sc. in Data Science",
     institution: "Technische Universität Hamburg",
-    logo: "/tuhh.png",
+    logo: "/images/logos/tuhh.png",
     description: [
       "Core subjects: Advanced Machine Learning, Statistical Models, Linear Models, and Regression.",
       "Mathematics specialization: Hierarchical Algorithms, Probability Theory, Numerical Methods for Differential Equations, and Numerical Mathematics II.",
@@ -45,7 +45,7 @@ const education: Education[] = [
     year: "2020 - 2024",
     title: "B.Sc. in Computer Science",
     institution: "Thapar Institute of Engineering and Technology",
-    logo: "/tiet.png",
+    logo: "/images/logos/tiet.png",
     description: [
       "Specialized in High Performance Computing with coursework in Large Distributed Computing, GPU Computing (in collaboration with NVIDIA), and Parallel Computing.",
       "University Assistant Teacher: Delivered tutorial lectures to approximately 50 students in Engineering Mathematics 1 and 2.",
@@ -63,7 +63,7 @@ const employment: Job[] = [
     year: "Apr 2025 -  Sep 2025",
     title: "Working Student - Frontend Android Developer",
     company: "Evitado GmbH",
-    logo: "/evitado.png",
+    logo: "/images/logos/evitado.png",
     description: [
       "Real-time collision warning interface: Developed and implemented a highly reliable UI with Jetpack Compose to provide pilots and operators with clear and immediate alerts based on live LiDAR sensor data.",
       "Document access integration: Integrated a native PDF viewer for quick access to operating manuals and flight-specific documentation directly within the application.",
@@ -77,7 +77,7 @@ const employment: Job[] = [
     year: "Jan 2024 - Jun 2024",
     title: "Intern Android and Machine Learning Developer",
     company: "Samsung R&D Institute India",
-    logo: "/samsung.png",
+    logo: "/images/logos/samsung.png",
     description: [
       "Developed a standalone Android application in Java for automatic detection of acronyms and context-dependent disambiguation across multiple domains including medicine, aviation, and law.",
       "Replaced the existing CSP + GloVe pipeline with Transformer models (BERT, DistilBERT, and LLaMA variants) and fine-tuned domain-specific models using Hugging Face datasets to significantly improve disambiguation accuracy.",
@@ -94,7 +94,7 @@ const achievements: Achievement[] = [
     year: "2025",
     title: "JPMorgan Chase & Co. - Quantitative Research Job Simulation",
     issuer: "Forage",
-    logo: "/jpmc.png",
+    logo: "/images/logos/jpmc.png",
     description: [
       "Introductiontion to market microstructure, trading strategies, and risk management through a simulated trading environment.",
       "Coded a order book imbalance trading strategy in C++, backtested it on historical market data, and analyzed its performance using key financial metrics.",
@@ -104,7 +104,7 @@ const achievements: Achievement[] = [
     year: "2024",
     title: "Codeforces - Candidate Master (DIV. 1) Rank",
     issuer: "Codeforces.com",
-    logo: "/cf.jpg",
+    logo: "/images/logos/cf.jpg",
     description: [
       "Highest rating of 1402 (Specialist) at Codeforces, which is the top site in terms of participation of programmers across the globe.",
       "Ranked under 75 in the country at CodeChef which ranks among the top sites for competitive programmers. Highest rating of 1928 (4*).",
@@ -117,24 +117,24 @@ const achievements: Achievement[] = [
 
 export default function AboutMeTimeline() {
   return (
-    <section className="w-full py-20 bg-white dark:bg-black">
+    <section className="w-full py-20 bg-transparent text-jazz-fg">
       <div className="mx-auto max-w-7xl px-6 grid grid-cols-1 md:grid-cols-4 gap-16">
         {/* LEFT COLUMN */}
         <div className="md:col-span-1">
           <div className="sticky top-0 h-screen flex flex-col items-center md:items-start pt-20">
             {/* Heading */}
-            <h2 className="text-6xl md:text-8xl font-extrabold mb-12 tracking-tight">
+            <h2 className="text-4xl md:text-5xl font-semibold mb-12 tracking-tight">
               ABOUT ME
             </h2>
 
             {/* Profile */}
             <div className="w-60 md:w-64 mb-10">
               <Image
-                src="/profile.png"
+                src="/images/home/profile.png"
                 alt="Sonny Profile"
                 width={300}
                 height={450}
-                className="rounded-xl object-cover shadow-lg"
+                className="rounded-xl object-cover border border-jazz-line"
               />
             </div>
 
@@ -143,7 +143,7 @@ export default function AboutMeTimeline() {
               <Button
                 asChild
                 variant="outline"
-                className="h-20 w-full rounded-full border-2 transition-all duration-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black"
+                className="h-20 w-full rounded-lg border border-jazz-edge transition-colors hover:bg-jazz-raised"
               >
                 <NextLink
                   href="/projects"
@@ -163,7 +163,7 @@ export default function AboutMeTimeline() {
               <Button
                 asChild
                 variant="outline"
-                className="h-20 w-full rounded-full border-2 transition-all duration-300 hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black"
+                className="h-20 w-full rounded-lg border border-jazz-edge transition-colors hover:bg-jazz-raised"
               >
                 <NextLink
                   href="https://x.com/SarkarSonnig"
@@ -188,7 +188,7 @@ export default function AboutMeTimeline() {
           <div className="pl-0 md:pl-12">
             {/* EMPLOYMENT */}
             <div>
-              <h3 className="text-4xl font-bold mb-8 border-b-2 border-dotted pb-4">
+              <h3 className="text-2xl font-semibold mb-8 border-b border-jazz-line pb-4">
                 Employment
               </h3>
 
@@ -201,25 +201,25 @@ export default function AboutMeTimeline() {
                           src={job.logo}
                           alt={job.company}
                           fill
-                          className="object-contain rounded-full"
+                          className="object-contain rounded-lg"
                         />
                       </div>
 
                       {idx !== employment.length - 1 && (
-                        <div className="w-0.5 bg-dotted h-full mt-2" />
+                        <div className="w-px bg-jazz-line h-full mt-2" />
                       )}
                     </div>
 
                     <div>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-sm text-jazz-muted">
                         {job.year}
                       </p>
 
-                      <h4 className="text-2xl font-semibold">{job.title}</h4>
+                      <h4 className="text-lg font-medium">{job.title}</h4>
 
-                      <p className="text-lg">{job.company}</p>
+                      <p className="text-base">{job.company}</p>
 
-                      <ul className="mt-3 list-disc pl-5 text-base text-muted-foreground space-y-1">
+                      <ul className="mt-3 list-disc pl-5 text-base text-jazz-muted space-y-1">
                         {job.description.map((point, i) => (
                           <li key={i}>{point}</li>
                         ))}
@@ -232,7 +232,7 @@ export default function AboutMeTimeline() {
 
             {/* ACHIEVEMENTS */}
             <div>
-              <h3 className="text-4xl font-bold mb-8 border-b-2 border-dotted pb-4">
+              <h3 className="text-2xl font-semibold mb-8 border-b border-jazz-line pb-4">
                 Achievements
               </h3>
 
@@ -245,27 +245,27 @@ export default function AboutMeTimeline() {
                           src={achievement.logo}
                           alt={achievement.title}
                           fill
-                          className="object-contain rounded-full"
+                          className="object-contain rounded-lg"
                         />
                       </div>
 
                       {idx !== achievements.length - 1 && (
-                        <div className="w-0.5 bg-dotted h-full mt-2" />
+                        <div className="w-px bg-jazz-line h-full mt-2" />
                       )}
                     </div>
 
                     <div>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-sm text-jazz-muted">
                         {achievement.year}
                       </p>
 
-                      <h4 className="text-2xl font-semibold">
+                      <h4 className="text-lg font-medium">
                         {achievement.title}
                       </h4>
 
-                      <p className="text-lg">{achievement.issuer}</p>
+                      <p className="text-base">{achievement.issuer}</p>
 
-                      <ul className="mt-3 list-disc pl-5 text-base text-muted-foreground space-y-1">
+                      <ul className="mt-3 list-disc pl-5 text-base text-jazz-muted space-y-1">
                         {achievement.description.map((point, i) => (
                           <li key={i}>{point}</li>
                         ))}
@@ -278,7 +278,7 @@ export default function AboutMeTimeline() {
 
             {/* EDUCATION */}
             <div>
-              <h3 className="text-4xl font-bold mb-8 border-b-2 border-dashed pb-4">
+              <h3 className="text-2xl font-semibold mb-8 border-b border-jazz-line pb-4">
                 Education
               </h3>
 
@@ -291,25 +291,25 @@ export default function AboutMeTimeline() {
                           src={edu.logo}
                           alt={edu.institution}
                           fill
-                          className="object-contain rounded-full"
+                          className="object-contain rounded-lg"
                         />
                       </div>
 
                       {idx !== education.length - 1 && (
-                        <div className="w-0.5 bg-dashed h-full mt-2" />
+                        <div className="w-px bg-jazz-line h-full mt-2" />
                       )}
                     </div>
 
                     <div>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-sm text-jazz-muted">
                         {edu.year}
                       </p>
 
-                      <h4 className="text-2xl font-semibold">{edu.title}</h4>
+                      <h4 className="text-lg font-medium">{edu.title}</h4>
 
-                      <p className="text-lg">{edu.institution}</p>
+                      <p className="text-base">{edu.institution}</p>
 
-                      <ul className="mt-3 list-disc pl-5 text-base text-muted-foreground space-y-1">
+                      <ul className="mt-3 list-disc pl-5 text-base text-jazz-muted space-y-1">
                         {edu.description.map((point, i) => (
                           <li key={i}>{point}</li>
                         ))}

@@ -23,7 +23,7 @@ Next.js 16 App Router site (React 19, TypeScript, Tailwind CSS v4). It's a perso
 - `app/music/page.tsx`, `app/fitness/page.tsx`, `app/photos/page.tsx` — content-heavy pages backed by typed data files in `lib/` (`music-data.ts`, `fitness-data.ts`)
 - `app/projects/page.tsx` — client-side filterable project grid, data in `app/projects/Projects.ts`
 - `app/projects/[slug]/page.tsx` — dynamic MDX project detail route
-- `app/aboutMe/page.tsx` — **not** part of the current visual design system (see below); still uses the old light shadcn styling via `app/components/AboutMe.tsx`
+- `app/aboutMe/page.tsx` — renders `app/components/AboutMe.tsx`, restyled with the same tokens (shadcn variables in `globals.css` map onto them)
 
 `app/components/site/` holds the shared "jazz club" design system pieces used across the 5 main pages: `SiteNav` (active-link underline, rendered globally from `app/layout.tsx`), `SiteFooter` (also global), `Eyebrow` (accent-colored mono label), `MonoLabel` (muted mono label), `SectionHeading` (eyebrow + serif H2), and `Button` (`primary`/`outline` variants, Link-based, handles `http(s)://`/`mailto:` as external `<a>`). Reach for these instead of hand-rolling new headers/buttons on the 5 main pages. `app/components/YouTubeEmbed.tsx` + `lib/youtube.ts` handle YouTube URL → embed conversion, used by the Music page's recordings.
 
@@ -33,7 +33,11 @@ Next.js 16 App Router site (React 19, TypeScript, Tailwind CSS v4). It's a perso
 
 ### Design tokens
 
-The site uses a dark "jazz club" theme defined as CSS custom properties in `app/globals.css` (`--jazz-bg`, `--jazz-surface`, `--jazz-raised`, `--jazz-line`, `--jazz-edge`, `--jazz-fg`, `--jazz-muted`, `--jazz-ink`, `--jazz-accent`), mapped into Tailwind's `@theme inline` block as `--color-jazz-*` so they're usable as ordinary utilities (`bg-jazz-surface`, `text-jazz-muted`, `border-jazz-line`, etc.). Fonts are `next/font/google`: DM Sans (`font-sans`, body), IBM Plex Mono (`font-mono`, labels/eyebrows/metadata), Instrument Serif (`font-serif`, display headings, regular + italic) — all wired as CSS variables in `app/layout.tsx`. `/aboutMe` does not use this token system.
+The site follows the "mono" design system (kept in the user's Claude account): dark `ember-dark` theme, flat surfaces with 1px hairlines, no shadows, 10px buttons / 14px cards / pill chips. Tokens are CSS custom properties in `app/globals.css` (`--jazz-bg`, `--jazz-surface`, `--jazz-raised`, `--jazz-line`, `--jazz-edge`, `--jazz-fg`, `--jazz-muted`, `--jazz-ink`, `--jazz-accent`; the `jazz-` prefix is historical), mapped into Tailwind's `@theme inline` block as `--color-jazz-*` (`bg-jazz-surface`, `text-jazz-muted`, ...). Fonts via `next/font/google` in `app/layout.tsx`: JetBrains Mono (`font-sans` and `font-mono`: body, labels, UI) and DM Serif Display (`font-serif`: display headings, regular + italic).
+
+Page gutters use the `.page-x` class (24px mobile, 80px from `md`, growing on ultrawide so content stays within 1280px). Motion (hero intro, scroll reveal, parallax, caret, vinyl spin, ticker, chord strum, order-book depth) is plain CSS in `globals.css`; `prefers-reduced-motion` is deliberately not honoured (owner's choice). Don't run `bun run build` while `bun dev` is running: it corrupts the dev `.next` cache and serves stale CSS.
+
+Images live in `public/images/<page>/` (`home`, `music`, `fitness`, `photos`, `projects/<slug>`, `logos`); see `public/images/README.md`. Videos go in `public/videos/<page>/`.
 
 ### Content pipeline for projects
 
@@ -46,4 +50,4 @@ Project detail pages are MDX-driven, not React-driven:
 
 ### Fitness / Music data
 
-`lib/fitness-data.ts` and `lib/music-data.ts` hold the real personal data (training split, big-three lifts, gear, recordings, etc.) rendered by their respective pages — edit these rather than the page JSX when updating content. `recentSessions` in `fitness-data.ts` is intentionally empty (renders an honest "No sessions logged yet." state); populate it with real entries as they happen rather than inventing sample rows.
+`lib/fitness-data.ts` and `lib/music-data.ts` hold the real personal data (training split, big-three lifts, gear, recordings, etc.) rendered by their respective pages — edit these rather than the page JSX when updating content.

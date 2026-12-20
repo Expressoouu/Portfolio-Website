@@ -6,9 +6,9 @@ import PhotoFrame from "../components/site/PhotoFrame";
 import {
   stats,
   split,
+  trainingPlan,
   bigThree,
   goals,
-  recentSessions,
 } from "@/lib/fitness-data";
 import { heroPhotos } from "@/content/photos";
 
@@ -27,11 +27,11 @@ export default function FitnessPage() {
   return (
     <>
       {/* HERO */}
-      <section className="px-6 md:px-20 py-16 lg:py-0 lg:min-h-[760px] flex items-center">
+      <section className="page-x py-16 lg:py-0 lg:min-h-[760px] flex items-center">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 w-full items-center">
           <div className="lg:col-span-7 flex flex-col gap-7">
             <Eyebrow>Strength · Hypertrophy</Eyebrow>
-            <h1 className="font-serif font-normal text-6xl sm:text-7xl md:text-8xl lg:text-[120px] leading-[0.95] text-jazz-fg m-0">
+            <h1 className="font-serif font-normal text-6xl sm:text-7xl md:text-8xl lg:text-[104px] leading-[0.95] text-jazz-fg m-0">
               Built for the
               <br />
               <em className="italic text-jazz-accent">V-taper.</em>
@@ -59,7 +59,7 @@ export default function FitnessPage() {
       </section>
 
       {/* SPLIT */}
-      <section className="border-t border-jazz-line px-6 md:px-20 py-20">
+      <section className="border-t border-jazz-line page-x py-20">
         <div className="flex flex-col gap-10">
           <SectionHeading eyebrow="01 — The split" title="Seven days, five sessions" />
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-4">
@@ -105,10 +105,40 @@ export default function FitnessPage() {
         </div>
       </section>
 
-      {/* BIG THREE */}
-      <section className="border-t border-jazz-line px-6 md:px-20 py-20">
+      {/* TRAINING PLAN */}
+      <section className="border-t border-jazz-line page-x py-20">
         <div className="flex flex-col gap-10">
-          <SectionHeading eyebrow="02 — The big three" title="Bench, squat, deadlift" />
+          <SectionHeading eyebrow="02 — The plan" title="What I actually lift" />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 auto-rows-fr gap-6">
+            {trainingPlan.map((day) => (
+              <div key={day.name} className="glass-panel p-6 flex flex-col gap-4">
+                <div className="flex flex-col gap-1">
+                  <h3 className="font-serif font-normal text-2xl leading-tight text-jazz-fg m-0">
+                    {day.name}
+                  </h3>
+                  <MonoLabel>{day.exercises.length} exercises</MonoLabel>
+                </div>
+                <ul className="list-none m-0 p-0 flex flex-col">
+                  {day.exercises.map((e) => (
+                    <li
+                      key={e.name}
+                      className="flex justify-between gap-4 py-2 border-t border-jazz-line font-sans text-sm text-jazz-fg"
+                    >
+                      <span>{e.name}</span>
+                      <span className="text-jazz-accent tabular-nums shrink-0">{e.sets}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* BIG THREE */}
+      <section className="border-t border-jazz-line page-x py-20">
+        <div className="flex flex-col gap-10">
+          <SectionHeading eyebrow="03 — The big three" title="Bench, squat, deadlift" />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {bigThree.map((lift) => (
               <article
@@ -116,11 +146,11 @@ export default function FitnessPage() {
                 className="min-h-[340px] p-8 glass-panel flex flex-col"
               >
                 <Eyebrow>{lift.dayLabel}</Eyebrow>
-                <h3 className="font-serif font-normal text-5xl md:text-[56px] leading-none text-jazz-fg m-0 mt-3">
+                <h3 className="font-serif font-normal text-4xl md:text-[40px] leading-none text-jazz-fg m-0 mt-3">
                   {lift.name}
                 </h3>
                 <MonoLabel className="mt-auto">Personal best</MonoLabel>
-                <p className="font-serif font-normal text-6xl md:text-[72px] leading-none text-jazz-fg m-0 mt-1">
+                <p className="font-serif font-normal text-4xl md:text-[56px] leading-none text-jazz-fg m-0 mt-1">
                   {lift.bestWeightKg}{" "}
                   <span className="font-mono text-base uppercase tracking-[0.12em] text-jazz-muted">
                     kg
@@ -138,10 +168,10 @@ export default function FitnessPage() {
       </section>
 
       {/* GOALS */}
-      <section className="border-t border-jazz-line px-6 md:px-20 py-20">
+      <section className="border-t border-jazz-line page-x py-20">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
           <div className="md:col-span-3">
-            <Eyebrow>03 — Goals</Eyebrow>
+            <Eyebrow>04 — Goals</Eyebrow>
           </div>
           <div className="md:col-span-9 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {goals.map((goal) => (
@@ -155,58 +185,6 @@ export default function FitnessPage() {
                 </p>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* LOG */}
-      <section className="border-t border-jazz-line px-6 md:px-20 py-20">
-        <div className="flex flex-col gap-10">
-          <SectionHeading eyebrow="04 — Log" title="Recent sessions" />
-          <div className="border-b border-jazz-line">
-            <div className="hidden md:grid grid-cols-[130px_110px_minmax(0,1fr)_140px_120px_minmax(0,1.2fr)] gap-4 h-12 items-center">
-              <MonoLabel>Date</MonoLabel>
-              <MonoLabel>Session</MonoLabel>
-              <MonoLabel>Lift</MonoLabel>
-              <MonoLabel>Sets × reps</MonoLabel>
-              <MonoLabel>Weight</MonoLabel>
-              <MonoLabel>Notes</MonoLabel>
-            </div>
-            {recentSessions.length === 0 ? (
-              <p className="font-sans text-base leading-relaxed text-jazz-muted py-10 border-t border-jazz-line">
-                No sessions logged yet.
-              </p>
-            ) : (
-              recentSessions.map((entry, i) => (
-                <div key={i} className="border-t border-jazz-line">
-                  {/* Mobile: labeled stack */}
-                  <div className="md:hidden grid grid-cols-[80px_minmax(0,1fr)] gap-x-4 gap-y-2 py-4">
-                    <MonoLabel>Date</MonoLabel>
-                    <p className="font-sans text-base leading-snug text-jazz-fg m-0">{entry.date}</p>
-                    <MonoLabel>Session</MonoLabel>
-                    <p className="font-sans text-base leading-snug text-jazz-fg m-0">{entry.session}</p>
-                    <MonoLabel>Lift</MonoLabel>
-                    <p className="font-sans text-base leading-snug text-jazz-fg m-0">{entry.lift}</p>
-                    <MonoLabel>Sets × reps</MonoLabel>
-                    <p className="font-sans text-base leading-snug text-jazz-fg m-0">{entry.setsReps}</p>
-                    <MonoLabel>Weight</MonoLabel>
-                    <p className="font-sans text-base leading-snug text-jazz-fg m-0">{entry.weight}</p>
-                    <MonoLabel>Notes</MonoLabel>
-                    <p className="font-sans text-base leading-snug text-jazz-fg m-0">{entry.notes}</p>
-                  </div>
-
-                  {/* Desktop: table row */}
-                  <div className="hidden md:grid grid-cols-[130px_110px_minmax(0,1fr)_140px_120px_minmax(0,1.2fr)] gap-4 h-16 items-center">
-                    <p className="font-sans text-base leading-snug text-jazz-muted m-0">{entry.date}</p>
-                    <p className="font-sans text-base leading-snug text-jazz-muted m-0">{entry.session}</p>
-                    <p className="font-sans text-base leading-snug text-jazz-muted m-0">{entry.lift}</p>
-                    <p className="font-sans text-base leading-snug text-jazz-muted m-0">{entry.setsReps}</p>
-                    <p className="font-sans text-base leading-snug text-jazz-muted m-0">{entry.weight}</p>
-                    <p className="font-sans text-base leading-snug text-jazz-muted m-0">{entry.notes}</p>
-                  </div>
-                </div>
-              ))
-            )}
           </div>
         </div>
       </section>

@@ -74,13 +74,72 @@ export const goals = [
   },
 ];
 
-export type SessionLogEntry = {
-  date: string;
-  session: string;
-  lift: string;
-  setsReps: string;
-  weight: string;
-  notes: string;
+
+export type PlanDay = {
+  name: string;
+  exercises: { name: string; sets: string }[];
 };
 
-export const recentSessions: SessionLogEntry[] = [];
+const ex = (names: string[], sets = "3×10") => names.map((name) => ({ name, sets }));
+
+// The training plan I follow. Sets × reps is 3×10 for every exercise.
+export const trainingPlan: PlanDay[] = [
+  {
+    name: "Push 1 (Chest + Shoulder)",
+    exercises: ex([
+      "Barbell Bench Press",
+      "Iso-Lateral Bench Press",
+      "Dumbbell Fly",
+      "Dumbbell Lateral Raise",
+      "Face Pull",
+      "Hanging Leg Raise",
+    ]),
+  },
+  {
+    name: "Pull 1 (Back + Triceps)",
+    exercises: ex([
+      "Deadlift",
+      "Close-Grip Row",
+      "Single-Arm DB Pull",
+      "Tricep Pushdown",
+      "Cross-Body Tricep Extension",
+    ]),
+  },
+  {
+    name: "Leg (Quads + Calves)",
+    exercises: ex(["Back Squat", "Hack Squat", "Leg Curl", "Standing Calf Raise"]),
+  },
+  {
+    name: "Arms (Bicep + Core + Tri)",
+    exercises: ex([
+      "Barbell Curl",
+      "Isolated DB Curl",
+      "Sup/Pro EZ-Bar Curl",
+      "Dragon Flag",
+      "Hanging Leg Raise",
+      "Russian Twist",
+      "Overhead Tricep Extension",
+    ]),
+  },
+  {
+    name: "Push + Pull (Shelf + Thiccc)",
+    exercises: ex([
+      "Incline Dumbbell Press",
+      "Dumbbell Row",
+      "Chest Dip",
+      "Captain's Chair Leg Raise",
+      "Bench-Supported Shrug",
+      "Overhead Press",
+    ]),
+  },
+  {
+    name: "Posterior Chain (Hams + Abs)",
+    exercises: ex([
+      "Romanian Deadlift",
+      "Leg Press",
+      "Goblet Squat",
+      "Muscle-Up",
+      "Cable Crunch",
+    ]),
+  },
+];

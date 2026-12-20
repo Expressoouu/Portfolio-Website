@@ -17,9 +17,9 @@ export default function Button({
   external,
 }: ButtonProps) {
   const classes = cn(
-    "inline-flex items-center justify-center h-14 px-[30px] rounded-full font-sans text-base no-underline transition-opacity hover:opacity-78",
+    "inline-flex items-center justify-center h-14 px-[30px] rounded-lg font-sans text-base no-underline transition-opacity hover:opacity-78",
     variant === "primary"
-      ? "bg-jazz-accent text-jazz-ink font-semibold glass-primary-shadow"
+      ? "bg-jazz-accent text-jazz-ink font-medium glass-primary-shadow"
       : "glass-outline text-jazz-fg font-medium",
     className
   );

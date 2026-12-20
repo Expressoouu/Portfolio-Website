@@ -10,9 +10,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-dm-sans);
-  --font-mono: var(--font-plex-mono);
-  --font-serif: var(--font-instrument-serif);
+  --font-sans: var(--font-jetbrains-mono);
+  --font-mono: var(--font-jetbrains-mono);
+  --font-serif: var(--font-display-serif);
   --color-jazz-bg: var(--jazz-bg);
   --color-jazz-surface: var(--jazz-surface);
   --color-jazz-raised: var(--jazz-raised);
@@ -61,15 +61,15 @@
 }
 
 :root {
-  --jazz-bg: #0e0c0a;
-  --jazz-surface: #15120e;
-  --jazz-raised: #1d1913;
-  --jazz-line: rgba(255, 238, 215, 0.12);
-  --jazz-edge: #4a4234;
-  --jazz-fg: #f1e9d8;
-  --jazz-muted: #a89d8a;
-  --jazz-ink: #14100b;
-  --jazz-accent: #dba54a;
+  --jazz-bg: oklch(0.235 0.006 265);
+  --jazz-surface: oklch(0.27 0.006 265);
+  --jazz-raised: oklch(0.32 0.006 265);
+  --jazz-line: oklch(1 0 0 / 0.1);
+  --jazz-edge: oklch(1 0 0 / 0.13);
+  --jazz-fg: oklch(0.96 0.003 265);
+  --jazz-muted: oklch(0.74 0.006 265);
+  --jazz-ink: oklch(0.2 0.006 265);
+  --jazz-accent: oklch(0.705 0.213 47.604);
   --jazz-umber: #7a4b26;
   --jazz-copper: #c4693f;
   --jazz-brown: #5e4630;
@@ -154,92 +154,65 @@
   }
 }
 
-/* Fluid background blobs (see design/HANDOFF.md) */
-@keyframes blobM1{0%{transform:translate3d(0,0,0) scale(.3) rotate(0deg);opacity:0;}10%{opacity:.55;}30%{transform:translate3d(-180px,120px,0) scale(1) rotate(40deg);opacity:.55;}55%{transform:translate3d(120px,220px,0) scale(1.2) rotate(110deg);opacity:.45;}80%{transform:translate3d(260px,-60px,0) scale(.9) rotate(190deg);opacity:.5;}100%{transform:translate3d(300px,-140px,0) scale(.2) rotate(240deg);opacity:0;}}
-@keyframes blobM2{0%{transform:translate3d(0,0,0) scale(.4) rotate(0deg);opacity:0;}14%{opacity:.5;}35%{transform:translate3d(200px,-140px,0) scale(1.1) rotate(-50deg);opacity:.5;}48%{opacity:0;}52%{transform:translate3d(260px,-60px,0) scale(.5) rotate(-70deg);opacity:0;}64%{opacity:.5;}86%{transform:translate3d(-60px,120px,0) scale(1.3) rotate(-140deg);opacity:.45;}100%{transform:translate3d(-160px,200px,0) scale(.3) rotate(-200deg);opacity:0;}}
-@keyframes blobM3{0%{transform:translate3d(0,0,0) scale(.2) rotate(0deg);opacity:0;}8%{opacity:.6;}25%{transform:translate3d(140px,-200px,0) scale(1) rotate(60deg);opacity:.6;}50%{transform:translate3d(-120px,-120px,0) scale(1.4) rotate(150deg);opacity:.5;}72%{transform:translate3d(-260px,80px,0) scale(.8) rotate(230deg);opacity:.55;}100%{transform:translate3d(-80px,240px,0) scale(.1) rotate(300deg);opacity:0;}}
-@keyframes blobM4{0%{transform:translate3d(0,0,0) scale(.5) rotate(0deg);opacity:0;}18%{transform:translate3d(-140px,-100px,0) scale(1) rotate(30deg);opacity:.5;}40%{transform:translate3d(-300px,40px,0) scale(1.2) rotate(90deg);opacity:.5;}58%{opacity:.05;}62%{transform:translate3d(-120px,180px,0) scale(.7) rotate(120deg);opacity:0;}75%{opacity:.5;}92%{transform:translate3d(100px,80px,0) scale(1.1) rotate(200deg);opacity:.45;}100%{transform:translate3d(180px,-40px,0) scale(.3) rotate(230deg);opacity:0;}}
-@keyframes blobR1{0%,100%{border-radius:60% 40% 30% 70% / 60% 30% 70% 40%;}25%{border-radius:30% 60% 70% 40% / 50% 60% 30% 60%;}50%{border-radius:50% 60% 30% 60% / 30% 60% 70% 40%;}75%{border-radius:65% 35% 55% 45% / 40% 70% 30% 60%;}}
-@keyframes blobR2{0%,100%{border-radius:40% 60% 65% 35% / 45% 35% 65% 55%;}33%{border-radius:70% 30% 45% 55% / 60% 50% 50% 40%;}66%{border-radius:35% 65% 30% 70% / 30% 65% 35% 70%;}}
-.blob { opacity: 0; filter: blur(44px); will-change: transform, opacity; }
-.blob-1 { animation: blobM1 30s ease-in-out -8s infinite, blobR1 17s ease-in-out infinite; }
-.blob-2 { animation: blobM2 36s ease-in-out -20s infinite, blobR2 21s ease-in-out -5s infinite; }
-.blob-3 { animation: blobM3 24s ease-in-out -4s infinite, blobR1 13s ease-in-out -9s infinite; }
-.blob-4 { animation: blobM4 32s ease-in-out -14s infinite, blobR2 19s ease-in-out -2s infinite; }
-.blob-5 { animation: blobM2 27s ease-in-out -2s infinite, blobR1 15s ease-in-out -11s infinite; }
-.blob-6 { animation: blobM4 40s ease-in-out -25s infinite, blobR2 23s ease-in-out -7s infinite; }
-@media (prefers-reduced-motion: reduce) {
-  .blob { animation: none !important; opacity: 0.3 !important; }
+/* mono design system: flat cards with a 1px foreground/10% ring, no shadows. */
+.glass-panel,.glass-placeholder{background:var(--jazz-surface);border:1px solid var(--jazz-line);border-radius:14px}
+.glass-soft{background:transparent;border:1px solid var(--jazz-line);border-radius:14px}
+.glass-nav{background:color-mix(in oklch,var(--jazz-bg) 80%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--jazz-line)}
+.glass-band{background:var(--jazz-surface)}
+.glass-outline,.glass-chip{background:transparent;border:1px solid var(--jazz-edge);color:var(--jazz-fg)}
+.glass-outline:hover,.glass-chip:hover{background:var(--jazz-raised)}
+.glass-tag{background:var(--jazz-surface);border:1px solid var(--jazz-line);border-radius:26px}
+.glass-inset-placeholder{background:var(--jazz-raised)}
+.glass-primary-shadow{box-shadow:none}
+:focus-visible{outline:none;border-color:var(--jazz-accent);box-shadow:0 0 0 3px color-mix(in oklch,var(--jazz-accent) 50%,transparent)}
+
+/* shadcn tokens follow mono, so components/ui/* matches the rest of the site */
+:root{--background:var(--jazz-bg);--foreground:var(--jazz-fg);--card:var(--jazz-surface);--card-foreground:var(--jazz-fg);--popover:var(--jazz-surface);--popover-foreground:var(--jazz-fg);--primary:var(--jazz-accent);--primary-foreground:var(--jazz-ink);--secondary:var(--jazz-raised);--secondary-foreground:var(--jazz-fg);--muted:var(--jazz-raised);--muted-foreground:var(--jazz-muted);--accent:var(--jazz-raised);--accent-foreground:var(--jazz-fg);--border:var(--jazz-line);--input:var(--jazz-edge);--ring:var(--jazz-accent)}
+
+/* Page gutters: 24px on mobile, 80px from md, growing on ultrawide screens so content stays within 1280px while section bands stay full-bleed. */
+.page-x{padding-inline:max(1.5rem,calc((100% - 1280px)/2))}
+@media (min-width:768px){.page-x{padding-inline:max(5rem,calc((100% - 1280px)/2))}}
+
+/* Grid/flex children may shrink below their content, so wide monospace text or SVGs can't push the page past the viewport. */
+.grid>*,.flex>*{min-width:0}
+
+/* Motion. Always on: prefers-reduced-motion is deliberately not honoured (owner request). */
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+
+/* Hero intro on load, staggered */
+section:first-of-type .grid>*{animation:fadeUp .7s cubic-bezier(.2,.7,.2,1) backwards}
+section:first-of-type .grid>*:nth-child(2){animation-delay:.15s}
+
+.caret{display:inline-block;width:.5ch;height:.85em;margin-left:.12em;background:var(--jazz-accent);vertical-align:-.05em;animation:blink 1.1s steps(1) infinite}
+.spin-slow{animation:spin 90s linear infinite;transform-origin:center}
+.pulse-dot{animation:pulseDot 2.4s ease-in-out infinite}
+
+.glass-panel,.glass-soft{transition:transform .25s ease,border-color .25s ease}
+.glass-panel:hover,.glass-soft:hover{transform:translateY(-3px);border-color:var(--jazz-edge)}
+
+/* Scroll-driven effects (Chrome, Safari 26+; elsewhere the page is simply static) */
+@supports (animation-timeline:view()){
+  section:not(:first-of-type)>*{animation:fadeUp linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
+  .parallax{animation:drift linear both;animation-timeline:scroll(root);animation-range:0 700px}
+  @keyframes drift{to{transform:translateY(70px)}}
 }
 
-/* Liquid glass surfaces (see design/HANDOFF.md) */
-.glass-panel {
-  background-color: rgba(255, 236, 208, 0.09);
-  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 42%, rgba(255, 255, 255, 0.07) 100%);
-  -webkit-backdrop-filter: blur(26px) saturate(170%);
-  backdrop-filter: blur(26px) saturate(170%);
-  border: 1px solid rgba(255, 244, 228, 0.26);
-  border-radius: 22px;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.42),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
-    inset 1px 0 0 rgba(255, 255, 255, 0.14),
-    0 14px 40px rgba(24, 12, 3, 0.34);
+/* Quant bits: order-book depth bars breathe, the fact ticker scrolls slowly and pauses on hover. */
+@keyframes depth{50%{transform:scaleX(.6)}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.depth-bar{transform-origin:right;animation:depth 3.2s ease-in-out infinite}
+.ticker-track{animation:marquee 120s linear infinite}
+.ticker-track:hover{animation-play-state:paused}
+@keyframes strum{
+  0%{opacity:.25;transform:scale(.9)}
+  2%{opacity:1;transform:scale(1.18)}
+  8%{opacity:1;transform:scale(1)}
+  25%{opacity:.85;transform:scale(1)}
+  48%{opacity:.25;transform:scale(.95)}
+  100%{opacity:.25;transform:scale(.9)}
 }
-.glass-soft {
-  background-color: rgba(255, 236, 208, 0.04);
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 244, 228, 0.14);
-  border-radius: 22px;
-}
-.glass-nav {
-  background-color: rgba(255, 236, 208, 0.07);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
-  backdrop-filter: blur(22px) saturate(160%);
-}
-.glass-band {
-  background-color: rgba(255, 236, 208, 0.07);
-  -webkit-backdrop-filter: blur(24px) saturate(160%);
-  backdrop-filter: blur(24px) saturate(160%);
-}
-.glass-outline {
-  background-color: rgba(255, 240, 222, 0.1);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  backdrop-filter: blur(20px) saturate(160%);
-  border: 1px solid rgba(255, 240, 222, 0.42);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
-}
-.glass-chip {
-  background-color: rgba(255, 240, 222, 0.1);
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 240, 222, 0.42);
-}
-.glass-tag {
-  background: rgba(255, 240, 220, 0.07);
-  border: 1px solid rgba(255, 238, 215, 0.12);
-  border-radius: 999px;
-}
-.glass-placeholder {
-  background-color: rgba(255, 236, 208, 0.09);
-  background-image:
-    repeating-linear-gradient(135deg, transparent 0 14px, rgba(255, 240, 220, 0.07) 14px 15px),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 42%, rgba(255, 255, 255, 0.07) 100%);
-  -webkit-backdrop-filter: blur(26px) saturate(170%);
-  backdrop-filter: blur(26px) saturate(170%);
-  border: 1px solid rgba(255, 244, 228, 0.26);
-  border-radius: 22px;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.42),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
-    inset 1px 0 0 rgba(255, 255, 255, 0.14),
-    0 14px 40px rgba(24, 12, 3, 0.34);
-}
-.glass-inset-placeholder {
-  background-color: rgba(255, 232, 200, 0.06);
-  background-image: repeating-linear-gradient(135deg, transparent 0 14px, rgba(255, 240, 220, 0.07) 14px 15px);
-}
-.glass-primary-shadow {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 8px 24px rgba(24, 12, 3, 0.35);
-}
+/* One chord rings for 3.2s, then the next chord answers (6.4s cycle). Notes enter bass to treble. */
+.note-play{animation:strum 6.4s ease-out infinite backwards;transform-box:fill-box;transform-origin:center}

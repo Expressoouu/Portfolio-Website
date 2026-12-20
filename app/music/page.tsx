@@ -4,6 +4,7 @@ import SectionHeading from "../components/site/SectionHeading";
 import Button from "../components/site/Button";
 import YouTubeEmbed from "../components/YouTubeEmbed";
 import PhotoFrame from "../components/site/PhotoFrame";
+import Carousel from "../components/site/Carousel";
 import { standards, woodshed, recordings, rig } from "@/lib/music-data";
 import { heroPhotos } from "@/content/photos";
 
@@ -11,11 +12,11 @@ export default function MusicPage() {
   return (
     <>
       {/* HERO */}
-      <section className="px-6 md:px-20 py-16 lg:py-0 lg:min-h-[760px] flex items-center">
+      <section className="page-x py-16 lg:py-0 lg:min-h-[760px] flex items-center">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 w-full items-center">
           <div className="lg:col-span-7 flex flex-col gap-7">
             <Eyebrow>Jazz · Neo-soul · Funk</Eyebrow>
-            <h1 className="font-serif font-normal text-6xl sm:text-7xl md:text-8xl lg:text-[128px] leading-[0.95] text-jazz-fg m-0">
+            <h1 className="font-serif font-normal text-6xl sm:text-7xl md:text-8xl lg:text-[104px] leading-[0.95] text-jazz-fg m-0">
               Chasing the
               <br />
               <em className="italic text-jazz-accent">right note.</em>
@@ -38,7 +39,7 @@ export default function MusicPage() {
       </section>
 
       {/* WOODSHED */}
-      <section className="border-t border-jazz-line px-6 md:px-20 py-20">
+      <section className="border-t border-jazz-line page-x py-20">
         <div className="flex flex-col gap-10">
           <SectionHeading eyebrow="01 — In the woodshed" title="What I'm practising" />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -61,7 +62,7 @@ export default function MusicPage() {
       </section>
 
       {/* STANDARDS */}
-      <section className="border-t border-jazz-line px-6 md:px-20 py-20">
+      <section className="border-t border-jazz-line page-x py-20">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
           <div className="md:col-span-4">
             <SectionHeading
@@ -97,10 +98,10 @@ export default function MusicPage() {
       </section>
 
       {/* RECORDINGS */}
-      <section className="border-t border-jazz-line px-6 md:px-20 py-20">
+      <section className="border-t border-jazz-line page-x py-20">
         <div className="flex flex-col gap-10">
           <SectionHeading eyebrow="03 — Listen" title="Recordings" />
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <Carousel>
             {recordings.map((rec) => (
               <div key={rec.src} className="flex flex-col gap-4">
                 <YouTubeEmbed src={rec.src} title={rec.title} />
@@ -112,12 +113,12 @@ export default function MusicPage() {
                 </div>
               </div>
             ))}
-          </div>
+          </Carousel>
         </div>
       </section>
 
       {/* RIG */}
-      <section className="border-t border-jazz-line px-6 md:px-20 py-20">
+      <section className="border-t border-jazz-line page-x py-20">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
           <div className="md:col-span-3">
             <Eyebrow>04 — Rig</Eyebrow>
@@ -139,9 +140,9 @@ export default function MusicPage() {
       </section>
 
       {/* BANDMATES CTA */}
-      <section className="glass-band border-t border-jazz-line px-6 md:px-20 py-16">
+      <section className="glass-band border-t border-jazz-line page-x py-16">
         <div className="flex flex-col md:flex-row items-center justify-between gap-8">
-          <h2 className="font-serif font-normal text-4xl md:text-5xl lg:text-[64px] leading-[1.05] text-jazz-fg m-0 max-w-2xl text-center md:text-left">
+          <h2 className="font-serif font-normal text-4xl md:text-5xl lg:text-[44px] leading-[1.05] text-jazz-fg m-0 max-w-2xl text-center md:text-left">
             Playing in Hamburg? I&apos;m looking for bandmates.
           </h2>
           <Button href="mailto:siddhant.sarkar999@gmail.com">Let&apos;s jam</Button>

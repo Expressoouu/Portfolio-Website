@@ -19,11 +19,11 @@ export default function ProjectsPage() {
 
   return (
     <>
-      <section className="px-6 md:px-20 pt-16 pb-10 flex flex-col gap-8">
+      <section className="page-x pt-16 pb-10 flex flex-col gap-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
           <div className="md:col-span-8 flex flex-col gap-7">
             <Eyebrow>Selected work</Eyebrow>
-            <h1 className="font-serif font-normal text-6xl sm:text-7xl md:text-8xl lg:text-[128px] leading-[0.95] text-jazz-fg m-0">
+            <h1 className="font-serif font-normal text-6xl sm:text-7xl md:text-8xl lg:text-[104px] leading-[0.95] text-jazz-fg m-0">
               Projects
             </h1>
           </div>
@@ -43,9 +43,9 @@ export default function ProjectsPage() {
                   type="button"
                   onClick={() => setFilter(cat)}
                   className={cn(
-                    "h-11 px-5 rounded-full font-sans text-[15px] transition-colors cursor-pointer",
+                    "h-11 px-5 rounded-lg font-sans text-[15px] transition-colors cursor-pointer",
                     active
-                      ? "bg-jazz-accent text-jazz-ink font-semibold glass-primary-shadow"
+                      ? "bg-jazz-accent text-jazz-ink font-medium glass-primary-shadow"
                       : "glass-chip text-jazz-fg"
                   )}
                 >
@@ -61,7 +61,7 @@ export default function ProjectsPage() {
         </div>
       </section>
 
-      <section className="px-6 md:px-20 pt-5 pb-24">
+      <section className="page-x pt-5 pb-24">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {filtered.map((project) => (
             <article

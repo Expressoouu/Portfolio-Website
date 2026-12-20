@@ -30,7 +30,7 @@ export default function SiteNav() {
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
-    <header className="glass-nav relative h-[88px] shrink-0 border-b border-jazz-line px-6 md:px-20 flex items-center justify-between">
+    <header className="glass-nav sticky top-0 z-40 h-16 shrink-0 border-b border-jazz-line page-x flex items-center justify-between">
       <Link
         href="/"
         className="flex items-baseline gap-3.5 no-underline text-jazz-fg"
@@ -39,7 +39,7 @@ export default function SiteNav() {
           Sonny Sarkar
         </span>
         <span className="hidden sm:inline font-mono text-xs uppercase tracking-[0.12em] text-jazz-muted">
-          Dev · Guitar
+          Quant · Guitar
         </span>
       </Link>
 
@@ -50,7 +50,7 @@ export default function SiteNav() {
             key={link.href}
             href={link.href}
             className={cn(
-              "font-sans text-base no-underline py-3 border-b-2 border-transparent transition-opacity hover:opacity-78",
+              "font-sans text-base no-underline py-5 border-b-2 border-transparent transition-opacity hover:opacity-78",
               isActive(link.href)
                 ? "text-jazz-fg font-medium border-jazz-accent"
                 : "text-jazz-muted"
@@ -77,7 +77,7 @@ export default function SiteNav() {
       {open ? (
         <nav
           id="mobile-nav-menu"
-          className="md:hidden fixed inset-x-0 top-[88px] bottom-0 z-50 bg-jazz-bg/97 backdrop-blur-3xl flex flex-col items-center justify-center gap-2 px-6 overflow-y-auto"
+          className="md:hidden fixed inset-x-0 top-16 bottom-0 z-50 bg-jazz-bg/97 backdrop-blur-3xl flex flex-col items-center justify-center gap-2 px-6 overflow-y-auto"
         >
           {links.map((link) => (
             <Link

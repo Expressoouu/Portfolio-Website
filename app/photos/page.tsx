@@ -15,10 +15,10 @@ const tiles = [
 export default function PhotosPage() {
   return (
     <>
-      <section className="px-6 md:px-20 pt-16 pb-16 grid grid-cols-1 md:grid-cols-12 gap-8 items-end">
+      <section className="page-x pt-16 pb-16 grid grid-cols-1 md:grid-cols-12 gap-8 items-end">
         <div className="md:col-span-8 flex flex-col gap-7">
           <Eyebrow>Contact sheet</Eyebrow>
-          <h1 className="font-serif font-normal text-6xl sm:text-7xl md:text-8xl lg:text-[128px] leading-[0.95] text-jazz-fg m-0">
+          <h1 className="font-serif font-normal text-6xl sm:text-7xl md:text-8xl lg:text-[104px] leading-[0.95] text-jazz-fg m-0">
             Photos
           </h1>
         </div>
@@ -27,7 +27,7 @@ export default function PhotosPage() {
         </p>
       </section>
 
-      <section className="px-6 md:px-20 pt-4 pb-24">
+      <section className="page-x pt-4 pb-24">
         <p className="font-mono text-xs uppercase tracking-[0.12em] text-jazz-muted mb-6">
           Real photos coming soon.
         </p>
