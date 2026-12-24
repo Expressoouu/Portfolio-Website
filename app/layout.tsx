@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Serif_Display, JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono, Newsreader } from "next/font/google";
 import "./globals.css";
 import SiteNav from "./components/site/SiteNav";
 import SiteFooter from "./components/site/SiteFooter";
@@ -10,10 +10,10 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500", "600"],
 });
 
-const displaySerif = DM_Serif_Display({
+const displaySerif = Newsreader({
   variable: "--font-display-serif",
   subsets: ["latin"],
-  weight: ["400"],
+  axes: ["opsz"],
   style: ["normal", "italic"],
 });
 
