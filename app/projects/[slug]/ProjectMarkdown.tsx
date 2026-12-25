@@ -5,6 +5,7 @@ import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeHighlight from "rehype-highlight";
 import rehypeKatex from "rehype-katex";
+import AutoVideo from "@/app/components/AutoVideo";
 
 type ProjectMarkdownProps = {
   title: string;
@@ -39,6 +40,7 @@ export default function ProjectMarkdown({
       >
         <MDXRemote
           source={source}
+          components={{ AutoVideo }}
           options={{
             mdxOptions: {
               remarkPlugins: [remarkGfm, remarkMath],
